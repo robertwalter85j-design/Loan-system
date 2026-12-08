@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan System</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 20px;
+}
+header {
+  background: #123c69;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  border-radius: 10px;
+}
+.card {
+  background: white;
+  padding: 18px;
+  margin-top: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #ddd;
+}
+input, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  box-sizing: border-box;
+  border-radius: 6px;
+}
+input {
+  border: 1px solid #ccc;
+}
+button {
+  background: #123c69;
+  color: white;
+  border: none;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>LOAN SYSTEM</h2>
+<p>Loan Management System</p>
+</header>
+
+<div class="card">
+<h3>Dashboard</h3>
+<p>Karibu kwenye mfumo wa mikopo.</p>
+</div>
+
+<div class="card">
+<h3>Sajili Mteja</h3>
+<input id="name" placeholder="Jina la mteja">
+<input id="phone" placeholder="Namba ya simu">
+<input id="amount" type="number" placeholder="Kiasi cha mkopo (TSh)">
+<button onclick="saveCustomer()">Sajili Mteja</button>
+</div>
+
+<div class="card">
+<h3>Wateja Waliosajiliwa</h3>
+<div id="customers"></div>
+</div>
+
+<script>
+let customers = [];
+
+function saveCustomer() {
+ const name = document.getElementById("name").value;
+ const phone = document.getElementById("phone").value;
+ const amount = document.getElementById("amount").value;
+
+ if (!name || !phone || !amount || Number(amount) <= 0) {
+   alert("Tafadhali jaza taarifa zote kwa usahihi.");
+   return;
+ }
+
+ customers.push({name, phone, amount});
+ document.getElementById("customers").innerHTML =
+ customers.map(c =>
+ `<p>${c.name} - ${c.phone} - TSh ${Number(c.amount).toLocaleString()}</p>`
+ ).join("");
+
+ document.getElementById("name").value = "";
+ document.getElementById("phone").value = "";
+ document.getElementById("amount").value = "";
+ alert("Mteja amesajiliwa!");
+}
+</script>
+
+</body>
+</html>
